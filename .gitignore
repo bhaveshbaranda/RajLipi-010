@@ -1,0 +1,13 @@
+# Never commit third-party or generated font binaries
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+*.fea
+local-fonts/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
