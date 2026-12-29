@@ -1,6 +1,6 @@
-# RajLipi 010 Windows Setup
+# RajLipi 010 Windows Setup 1.1
 
-A Windows 10/11 x64 setup executable for locally building RajLipi 010 v0.3.1 from a compatible, authorized Kruti Dev 010 Regular file. The setup and its build scripts are MIT-licensed; the external source and resulting font are not licensed by this project. No font data is bundled or automatically downloaded.
+A modern Windows 10/11 x64 setup executable for locally building RajLipi 010 v0.3.1 from a compatible, authorized Kruti Dev 010 Regular file. The setup and its build scripts are MIT-licensed; the external source and resulting font are not licensed by this project. No font data is bundled or automatically downloaded.
 
 1. Launch Setup and confirm that you have the necessary rights to modify the source font for your intended use.
 2. Click **Install RajLipi 010**. Setup checks Windows Fonts, the current user's fonts, relevant registry entries, Downloads, Desktop and Documents.
@@ -13,6 +13,6 @@ Only the tested source font or a source with matching relevant font tables will 
 From the repository root:
 ```powershell
 py -3.12 -m pip install -r installer-requirements.txt
-py -3.12 -m PyInstaller --noconfirm --clean --onefile --windowed --name RajLipi_010_Setup --hidden-import build --collect-submodules fontTools --add-data "LICENSE;." --add-data "FONT-LICENSE-STATUS.md;." setup_gui.py
+py -3.12 -m PyInstaller --noconfirm --clean --onefile --windowed --name RajLipi_010_Setup --hidden-import build --collect-submodules fontTools --collect-all customtkinter --add-data "LICENSE;." --add-data "FONT-LICENSE-STATUS.md;." setup_gui.py
 ```
-The self-contained executable is in dist/. The Windows GitHub Actions workflow builds the executable, runs a packaged smoke check (without a third-party font), and packages license notices with it. Real Windows font installation and Microsoft Word rendering must still be acceptance-tested on a physical Windows computer. The EXE is unsigned.
+The self-contained executable is in dist/. The Windows GitHub Actions workflow builds the executable, runs packaged module and GUI layout smoke checks (without a third-party font), and packages license notices with it. Real Windows font installation and Microsoft Word rendering must still be acceptance-tested on a physical Windows computer. The EXE is unsigned.
