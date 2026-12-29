@@ -6,6 +6,14 @@ RajLipi 010 is a community-oriented Unicode Hindi font engineering project. The 
 
 **Development version:** 0.3.1 · **Installed family:** RajLipi 010
 
+## Download Windows Setup 1.1
+
+[**⬇ Download RajLipi 010 Setup for Windows (64-bit)**](https://github.com/bhaveshbaranda/RajLipi-010/actions/runs/52562595995/artifacts/18161187855) · 21.9 MB
+
+Extract the ZIP and run `RajLipi_010_Setup.exe`. The modern installer detects a compatible installed Kruti Dev 010 source font, verifies it, and creates the RajLipi 010 evaluation font locally. Windows build and automated UI tests passed.
+
+GitHub sign-in is required for the Actions download; this build artifact is retained for 90 days. A lawfully obtained source font and permission for modification are required. No Kruti Dev or generated RajLipi font binary is bundled. [Installation guide](Installer_README.md) · [Build report](https://github.com/bhaveshbaranda/RajLipi-010/actions/runs/52562595995)
+
 ## Open-source scope
 
 The independently developed build scripts, regression tests and project documentation in this repository are licensed under the MIT License. This repository intentionally includes no third-party font files, outlines, embedded fonts or generated TTF binaries. The MIT license does **not** grant rights in Kruti Dev 010 or its derivative font outputs. See [Font license status](FONT-LICENSE-STATUS.md).
