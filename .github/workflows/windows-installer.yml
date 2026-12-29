@@ -1,0 +1,56 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'setup_core.py'
+      - 'setup_gui.py'
+      - 'test_installer.py'
+      - 'installer-requirements.txt'
+      - 'build.py'
+      - 'verify.py'
+      - '.github/workflows/windows-installer.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - name: Install build dependencies
+        run: python -m pip install -r installer-requirements.txt
+      - name: Run source-only installer tests
+        run: python -m unittest -v test_installer.py
+      - name: Block bundled font binaries
+        shell: pwsh
+        run: |
+          if (git ls-files | Select-String '\.(ttf|otf|ttc|woff2?)$') { throw "Third-party or generated fonts are not allowed in the source repository" }
+      - name: Package self-contained Windows EXE
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name RajLipi_010_Setup --hidden-import build --collect-submodules fontTools --add-data "LICENSE;." --add-data "FONT-LICENSE-STATUS.md;." setup_gui.py
+      - name: Run packaged smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "$PWD\dist\RajLipi_010_Setup.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer smoke test returned $($p.ExitCode)" }
+      - name: Collect package and license notices
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release,release\licenses -Force | Out-Null
+          Copy-Item dist\RajLipi_010_Setup.exe,Installer_README.md,LICENSE,FONT-LICENSE-STATUS.md release\
+          python -c "import importlib.metadata as m,pathlib,shutil,sys; out=pathlib.Path('release/licenses'); [(shutil.copyfile(d.locate_file(f),out/(n+'-'+str(f).replace('/','-').replace(chr(92),'-')))) for n in ('fonttools','pyinstaller','altgraph','packaging','pyinstaller-hooks-contrib','pefile','pywin32-ctypes','setuptools') for d in [m.distribution(n)] for f in (d.files or []) if any(x in f.name.lower() for x in ('license','copying','notice','copyright')) and d.locate_file(f).is_file() and '.dist-info' in str(f)]; [shutil.copyfile(p,out/('Python-'+p.name)) for p in pathlib.Path(sys.base_prefix).glob('LICENSE*') if p.is_file()]"
+          $py = python -c "import sys; print(sys.base_prefix)"
+          Get-ChildItem "$py\tcl" -Recurse -File -Include license.terms,license.txt -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName ("release\licenses\"+$_.Directory.Name+"-"+$_.Name) }
+          Get-FileHash release\RajLipi_010_Setup.exe -Algorithm SHA256 | Format-List | Out-File release\SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RajLipi_010_Setup_Windows_x64
+          path: release/
+          if-no-files-found: error
+          retention-days: 90
