@@ -1,0 +1,29 @@
+name: Rendering bug
+description: Report an incorrect glyph, matra or conjunct
+title: "[Rendering]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: RajLipi version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and software
+    validations:
+      required: true
+  - type: textarea
+    id: unicode
+    attributes:
+      label: Exact Unicode text
+      description: Paste the exact text. Do not upload third-party fonts or confidential documents.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual rendering
+    validations:
+      required: true
